@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_gestion_tarea_usuario,gestion.tarea usuario,gestion.tarea,base.group_user,crud,
