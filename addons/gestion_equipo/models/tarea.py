@@ -1,5 +1,4 @@
-from dataclasses import fields
-from addons.gestion_equipo import models
+from odoo import fields, models
 
 class GestionTarea(models.Model):
     _name = 'gestion.tarea'
@@ -10,4 +9,7 @@ class GestionTarea(models.Model):
         ('baja', 'Baja'), ('media', 'Media'), ('alta', 'Alta')])
     fecha_limite = fields.Date()
     horas_estimadas = fields.Integer()
-    notas = fields.Float()
+    notas = fields.Char()
+
+    responsable_id = fields.Many2one(
+        'res.partner', required=True)

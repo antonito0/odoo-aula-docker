@@ -1,0 +1,16 @@
+<odoo>
+        <menuitem id="menu_gestion_root"
+                name="Gestión"/>
+        <menuitem id="menu_gestion_tareas"
+                name="Tareas"
+                parent="menu_gestion_root"
+                action="gestion_tarea_action"/>
+        <menuitem id="menu_gestion_etiquetas"
+                name="Etiquetas"
+                parent="menu_gestion_root"
+                action="gestion_etiqueta_action"/>
+        <menuitem id="menu_gestion_img"
+                name="Imagen"
+                web_icon="gestion_equipo,static/description/icon.png"/>
+
+</odoo>

@@ -1,0 +1,88 @@
+<odoo>
+    <record id="tarea_view_list" 
+        model="ir.ui.view">
+        <field name="name">gestion.tarea.list</field>
+        <field name="model">gestion.tarea</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="prioridad"/>
+                <field name="fecha_limite"/>
+                <field name="horas_estimadas"/>
+                <field name="notas"/>
+                <field name="responsable_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tarea_view_form" 
+        model="ir.ui.view">
+        <field name="name">gestion.tarea.form</field>
+        <field name="model">gestion.tarea</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="prioridad"/>
+                        <field name="fecha_limite"/>
+                        <field name="horas_estimadas"/>
+                        <field name="notas"/>
+                        <field name="responsable_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="tarea_view_search" 
+        model="ir.ui.view">
+        <field name="name">gestion.tarea.search</field>
+        <field name="model">gestion.tarea</field>
+        <field name="arch" type="xml">
+            <search>
+                <fields name="name" string="Nombre"/>
+                <filter name="filter_prioridad_baja" string="Prioridad Baja"
+                        domain="[('prioridad', '=', 'Baja')]"/>
+                <filter name="filter_prioridad_alta" string="Prioridad Alta"
+                        domain="[('prioridad', '=', 'Alta')]"/>
+                <group>
+                    <filter name="group_prioridad"
+                            string="Prioridad"
+                            context="{'group_by': 'prioridad'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="tarea_view_search_kanban"
+            model="ir.ui.view">
+        <field name="name">gestion.tarea.kanban</field>
+        <field name="model">gestion.tarea</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="prioridad"
+                    records_draggable="false">
+                <templates>
+                    <t t-name="card">
+                        <strong><field name="name"/></strong>
+                        <div>
+                            <field name="prioridad"/>
+                            <field name="fecha_limite"/>
+                            <field name="horas_estimadas"/>
+                            <field name="notas"/>
+                            <field name="responsable_id"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+    <record id="gestion_tarea_action"
+          model="ir.actions.act_window">
+        <field name="name">Tareas</field>
+        <field name="res_model">gestion.tarea</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+</odoo>
