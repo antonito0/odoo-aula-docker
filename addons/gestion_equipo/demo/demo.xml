@@ -1,39 +1,40 @@
 <odoo>
   <data noupdate="1">
 
-    <field name="responsable_id" ref="base.partner_admin"/>
-
     <record id="tarea_1" model="gestion.tarea">
         <field name="name">Entrega del proyecto</field>
-        <field name="prioridad">Alta</field>
-        <field name="fecha_limite">2027-2-17</field>
+        <field name="prioridad">alta</field>
+        <field name="fecha_limite">2027-02-17</field>
         <field name="horas_estimadas">100</field>
         <field name="notas">Hay que entregar el trabajo</field>
+        <field name="responsable_id" ref="base.partner_admin"/>
     </record>
 
     <record id="tarea_2" model="gestion.tarea">
         <field name="name">Diagrama BPMN</field>
-        <field name="prioridad">Media</field>
+        <field name="prioridad">media</field>
         <field name="fecha_limite">2026-12-22</field>
         <field name="horas_estimadas">10</field>
         <field name="notas">Acabar el diagrama BPMN antes de navidades</field>
+        <field name="responsable_id" ref="base.partner_admin"/>
     </record>
 
     <record id="tarea_3" model="gestion.tarea">
         <field name="name">Diagrama E-R</field>
-        <field name="prioridad">Baja</field>
+        <field name="prioridad">baja</field>
         <field name="fecha_limite">2026-12-22</field>
         <field name="horas_estimadas">10</field>
         <field name="notas">Acabar el diagrama E-R antes de navidades</field>
+        <field name="responsable_id" ref="base.partner_admin"/>
     </record>
 
     <record id="etiqueta_1" model="gestion.etiqueta">
-        <field name="name">Unai</field>
+        <field name="name">Urgente</field>
         <field name="color">1</field>
     </record>
 
     <record id="etiqueta_2" model="gestion.etiqueta">
-        <field name="name">Iker</field>
+        <field name="name">Documentación</field>
         <field name="color">2</field>
     </record>
 
