@@ -2,7 +2,7 @@ from odoo import fields, models
 
 class GestionTarea(models.Model):
     _name = 'gestion.tarea'
-    _description = 'Gestiónde Tarea'
+    _description = 'Gestión de Tarea'
     
     name = fields.Char(required=True)
     prioridad = fields.Selection([
